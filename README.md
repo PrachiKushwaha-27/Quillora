@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NovelNest — An AI-Powered Literary Universe
 
 > **“Where imagination becomes a universe.”**  
@@ -126,3 +127,7 @@ npm install
 npm run dev
 ```
 Open `http://localhost:5173`.
+=======
+# Quillora
+AI-powered literary universe for readers and writers.
+>>>>>>> fc9afa7900f86f8583f7777fdd4ea59db057d403

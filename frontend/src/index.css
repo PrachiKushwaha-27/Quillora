@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Theme: Sunlit Parchment Library */
+  --nn-surface: 250 246 238;          /* #FAF6EE */
+  --nn-surface-elevated: 244 239 230; /* #F4EFE6 */
+  --nn-surface-muted: 233 225 212;    /* #E9E1D4 */
+  --nn-ink: 28 24 31;                 /* #1C181F */
+  --nn-ink-muted: 94 86 100;          /* #5E5664 */
+  --nn-border: 214 203 187;           /* #D6CBBB */
+}
+
+html.dark {
+  /* Dark Theme: Candlelit Dark Academia */
+  --nn-surface: 18 17 20;             /* #121114 */
+  --nn-surface-elevated: 27 25 31;    /* #1B191F */
+  --nn-surface-muted: 37 34 42;       /* #25222A */
+  --nn-ink: 244 239 230;              /* #F4EFE6 */
+  --nn-ink-muted: 171 162 178;        /* #ABA2B2 */
+  --nn-border: 53 48 61;              /* #35303D */
+}
+
+body {
+  background-color: rgb(var(--nn-surface));
+  color: rgb(var(--nn-ink));
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.literary-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.prose-literary {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+/* Subtle paper grain overlay for Dark Academia cards */
+.folio-card {
+  background-color: rgb(var(--nn-surface-elevated));
+  border: 1px solid rgb(var(--nn-border));
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(158, 143, 178, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 164, 93, 0.5);
+}

@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: novelnest-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-novelnest}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-novelnest_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-novelnest}
+    ports:
+      - "5432:5432"
+    volumes:
+      - novelnest_pgdata:/var/lib/postgresql/data
+      - ./backend/db/init_pgvector.sql:/docker-entrypoint-initdb.d/01-init-pgvector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-novelnest} -d ${POSTGRES_DB:-novelnest}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  novelnest_pgdata:
